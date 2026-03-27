@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+    --primary: #2563eb;
+    --bg: #ffffff;
+    --bg-secondary: #eff6ff;
+    --text: #1f2937;
+    --text-muted: #6b7280;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+.auth-card {
+    @apply bg-white border border-gray-100 rounded-xl shadow-sm;
+}
+
+.btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-2;
+}
+
+.input-field {
+    @apply w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all;
+}
+
+.label {
+    @apply block text-sm font-medium text-gray-700 mb-1.5;
+}
+
+.error-msg {
+    @apply text-red-500 text-xs mt-1;
+}
+
+.spinner {
+    @apply w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin;
+}
