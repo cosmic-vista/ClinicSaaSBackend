@@ -3,7 +3,7 @@ import Doctor from "../models/doctor.model.js";
 
 const getDayName = (dateStr) => {
   const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  return days[new Date(dateStr).getDay()];
+  return days[new Date(dateStr).getUTCDay()];
 };
 
 // 🔹 Generate 15-min slots
@@ -42,13 +42,8 @@ export const bookAppointment = async (req, res, next) => {
     }
 
     // 🔹 Date validation
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const appointmentDate = new Date(date);
-    appointmentDate.setHours(0, 0, 0, 0);
-
-    if (appointmentDate < today) {
+    const todayStr = new Date().toISOString().split("T")[0];
+    if (date < todayStr) {
       return res.status(400).json({ success: false, message: "Appointment date cannot be in the past" });
     }
 
@@ -82,7 +77,7 @@ export const bookAppointment = async (req, res, next) => {
     // 🔹 Check if already booked
     const existingAppointment = await Appointment.findOne({
       doctor: doctorId,
-      date: appointmentDate,
+      date: new Date(date),
       timeSlot,
       status: { $ne: "cancelled" },
     });
@@ -98,7 +93,7 @@ export const bookAppointment = async (req, res, next) => {
     const appointment = await Appointment.create({
       doctor: doctorId,
       patient: patientId,
-      date: appointmentDate,
+      date: new Date(date),
       timeSlot,
       reason,
     });
@@ -205,7 +200,7 @@ export const getBookedSlots = async (req, res, next) => {
 
     const appointments = await Appointment.find({
       doctor: doctorId,
-      date: queryDate,
+      date: new Date(date),
       status: { $ne: "cancelled" },
     });
 

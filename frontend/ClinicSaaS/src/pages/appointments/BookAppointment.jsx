@@ -41,7 +41,7 @@ export default function BookAppointment() {
     const getDayName = (dateStr) => {
         if (!dateStr) return null;
         const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-        return days[new Date(dateStr).getDay()];
+        return days[new Date(dateStr).getUTCDay()];
     };
 
     const dayName = getDayName(selectedDate);
