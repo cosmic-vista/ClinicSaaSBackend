@@ -56,7 +56,7 @@ export default function Sidebar() {
             <div className="p-4 border-t border-gray-50">
                 <div className="bg-blue-50 rounded-xl p-4">
                     <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">MedaX Status</p>
-                    <p className="text-sm text-blue-900 leading-tight">Emergency? Call 911 immediately.</p>
+                    <p className="text-sm text-blue-900 leading-tight">UP Health Helplines: 108 (Ambulance), 102/104.</p>
                 </div>
             </div>
         </aside>

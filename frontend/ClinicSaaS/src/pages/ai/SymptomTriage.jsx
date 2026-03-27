@@ -89,7 +89,7 @@ export default function SymptomTriage() {
                             {isSubmitting ? <div className="spinner" /> : 'Run AI Analysis'}
                         </button>
                         <p className="text-[10px] text-gray-400 text-center italic mt-4">
-                            Disclaimer: This AI tool provides general guidance for informational purposes only. In case of a medical emergency, call your local emergency services immediately.
+                            Disclaimer: This AI tool provides general guidance for informational purposes only. In case of a medical emergency, call UP Health Helplines (108/102) immediately.
                         </p>
                     </form>
                 </div>
